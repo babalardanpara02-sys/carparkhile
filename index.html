@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚗 Car Parking Ultimate Panel</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* --- Arka Plan Efekti --- */
+    body {
+      background: linear-gradient(270deg, #00111a, #002a40, #00111a);
+      background-size: 600% 600%;
+      animation: bgFlow 10s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    @keyframes bgFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* --- Navbar --- */
+    nav {
+      text-align: center;
+      padding: 15px 0;
+      background: rgba(0, 255, 255, 0.05);
+      box-shadow: 0 0 15px #00eaff;
+      border-bottom: 1px solid #00eaff44;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      color: #00eaff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #fff;
+      text-shadow: 0 0 10px #00eaff;
+    }
+
+    /* --- Container --- */
+    .container {
+      text-align: center;
+      max-width: 420px;
+      margin: 70px auto;
+      background: rgba(10, 20, 25, 0.7);
+      border-radius: 20px;
+      padding: 40px 30px;
+      box-shadow: 0 0 40px #00eaff44;
+      animation: fadeUp 1s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glow-title {
+      font-size: 28px;
+      text-shadow: 0 0 20px #00eaff, 0 0 40px #00eaff;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #88eaff;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      color: #00eaff;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      background: rgba(0, 20, 30, 0.8);
+      color: white;
+      box-shadow: inset 0 0 8px #00eaff33;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, #00eaff, #0077ff);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      width: 100%;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+      box-shadow: 0 0 15px #00eaff88;
+    }
+
+    .btn:hover {
+      box-shadow: 0 0 25px #00eaff;
+      transform: scale(1.05);
+    }
+
+    /* --- LED ve Sonuç --- */
+    #result {
+      margin-top: 25px;
+      display: none;
+    }
+
+    .led {
+      margin: 0 auto 10px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      animation: ledBlink 1s infinite alternate;
+    }
+
+    @keyframes ledBlink {
+      0% { background-color: #ff0000; box-shadow: 0 0 10px #ff0000; }
+      50% { background-color: #00ff00; box-shadow: 0 0 20px #00ff00; }
+      100% { background-color: #ff0000; box-shadow: 0 0 10px #ff0000; }
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #00eaffaa;
+      margin-top: 40px;
+    }
+
+    footer span {
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <a href="index.html" class="active">Ana Sayfa</a>
+    <a href="hakkimizda.html">Hakkımızda</a>
+    <a href="sitebilgileri.html">Site Bilgileri</a>
+    <a href="haberler.html">Haberler</a>
+    <a href="iletisim.html">İletişim</a>
+  </nav>
+
+  <div class="container">
+    <h1 class="glow-title">🚗 Car Parking Ultimate Panel</h1>
+    <p class="subtitle">Hesap Oluştur – Coin Yükle – Bilgini Kaydet (Demo)</p>
+
+    <form id="accountForm">
+      <div class="form-group">
+        <label>Ad:</label>
+        <input type="text" required>
+      </div>
+
+      <div class="form-group">
+        <label>Soyad:</label>
+        <input type="text" required>
+      </div>
+
+      <div class="form-group">
+        <label>E-posta:</label>
+        <input type="email" required>
+      </div>
+
+      <div class="form-group">
+        <label>Gmail:</label>
+        <input type="email" required>
+      </div>
+
+      <div class="form-group">
+        <label>Şifre:</label>
+        <input type="password" required>
+      </div>
+
+      <button type="submit" class="btn">🚀 Oluştur</button>
+    </form>
+
+    <div id="result">
+      <div class="led"></div>
+      <p>✅ İşleminiz başarıyla alınmıştır.<br>
+      <span>1-2 iş günü içinde tamamlanacaktır.</span></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 <span>Car Parking Ultimate</span> | Demo Tasarım - GitHub Pages</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById("accountForm");
+    const result = document.getElementById("result");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      form.style.display = "none";
+      result.style.display = "block";
+    });
+  </script>
+</body>
+</html>
